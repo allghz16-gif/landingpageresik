@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply min-w-[320px] overflow-x-clip bg-cream text-ink antialiased;
+  }
+
+  body::after {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    content: "";
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.32'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    @apply bg-lime text-forest-deep;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-clay;
+  }
+}
+
+.hero-glow {
+  background-image:
+    radial-gradient(ellipse at 74% 40%, rgba(197, 226, 139, .18), transparent 34%),
+    radial-gradient(ellipse at 8% 95%, rgba(71, 122, 79, .28), transparent 40%);
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  height: 2px;
+  pointer-events: none;
+  background: rgba(197, 226, 139, .12);
+}
+
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: #c5e28b;
+  will-change: transform;
+}
+
+.aurora {
+  filter: blur(40px);
+  animation: aurora-drift 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hand-underline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.hand-underline::after {
+  position: absolute;
+  right: -2%;
+  bottom: -.14em;
+  left: -1%;
+  height: .16em;
+  content: "";
+  opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg width='220' height='18' viewBox='0 0 220 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 12C51 3 114 4 216 10' fill='none' stroke='%23c5e28b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 760ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+    transform 760ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-line {
+  animation: hero-line-in 900ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hero-line:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.button-wipe:active::before {
+  inset: 0;
+}
+
+.phone-shell {
+  animation: phone-arrive 1s 180ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.button-wipe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.button-wipe::before {
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: -1;
+  content: "";
+  background: #dcedb6;
+  transition: inset 280ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.button-wipe:hover::before {
+  inset: 0;
+}
+
+.scribble-line {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: draw-line 1.4s 500ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes aurora-drift {
+  from { opacity: .65; transform: translate3d(-12px, -10px, 0) scale(.96); }
+  to { opacity: 1; transform: translate3d(22px, 18px, 0) scale(1.06); }
+}
+
+@keyframes phone-arrive {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) rotate(-3deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(-3deg); }
+}
+
+@media (max-width: 639px) {
+  body::after {
+    opacity: .018;
+  }
+
+  .hero-phone-positioner {
+    scale: .72;
+    translate: -50% -50%;
+  }
+
+  .aurora {
+    filter: blur(24px);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .phone-shell {
+    opacity: 1;
+    transform: rotate(-3deg);
+  }
+}
